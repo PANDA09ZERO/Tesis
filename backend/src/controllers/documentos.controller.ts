@@ -2,7 +2,7 @@ import { finishTransaction } from '../utils/transaction';
 import { logError } from '../utils/logger';
 import { hasExpectedSignature } from '../utils/documentValidation';
 import { uploadDirectory } from '../config/environment';
-import { Request, Response } from 'express';
+import { Response } from 'express';
 import { ResultSetHeader, RowDataPacket } from 'mysql2';
 import fs from 'fs/promises';
 import path from 'path';

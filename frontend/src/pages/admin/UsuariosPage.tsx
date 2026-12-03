@@ -1,7 +1,6 @@
 import PageHeading from '../../components/ui/PageHeading';
 import React, { useEffect, useState } from 'react';
-import { Plus, Edit, Trash2, Shield } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
+import { Plus, Edit, Trash2 } from 'lucide-react';
 import DataTable from '../../components/ui/DataTable';
 import Modal from '../../components/ui/Modal';
 import DniLookupField from '../../components/ui/DniLookupField';
@@ -16,7 +15,6 @@ import toast from 'react-hot-toast';
 import CreatedCredentialsModal from '../../components/ui/CreatedCredentialsModal';
 
 export default function UsuariosPage() {
-  const { user } = useAuth();
   const [usuarios, setUsuarios] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');

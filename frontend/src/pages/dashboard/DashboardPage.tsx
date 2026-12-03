@@ -1,12 +1,11 @@
 import MobileDashboard, {activityDate, type MobileDashboardStats} from './MobileDashboard';
 import ProfesorPanelPage from '../teachers/ProfesorPanelPage';
-import React, { lazy, Suspense, useEffect, useState, useCallback, useRef } from 'react';
-import { Users, GraduationCap, BookOpen, AlertTriangle, FileText, TrendingUp, Layers, Calendar, ClipboardCheck, BarChart3, ChevronRight, School } from 'lucide-react';
+import { lazy, Suspense, useEffect, useState, useCallback, useRef } from 'react';
+import { Users, GraduationCap, BookOpen, AlertTriangle, FileText, TrendingUp, Layers, Calendar, ClipboardCheck } from 'lucide-react';
 // La gráfica (recharts) se descarga aparte y solo en pantallas anchas, donde se muestra.
 const RiskPieChart = lazy(() => import('./RiskPieChart'));
 const wideScreen = () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
 import StatCard from '../../components/ui/StatCard';
-import Badge from '../../components/ui/Badge';
 import { dashboardApi, alertasApi, matriculasApi, periodosApi } from '../../api/endpoints';
 import type { DashboardStats, Alerta } from '../../types';
 import { useAuth } from '../../context/AuthContext';
@@ -21,7 +20,6 @@ export default function DashboardPage() {
   const { periodoId, periodo, esHistorico, listo } = usePeriodo();
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [rendimiento, setRendimiento] = useState<any[]>([]);
-  const [asistencia, setAsistencia] = useState<any[]>([]);
   const [alertas, setAlertas] = useState<Alerta[]>([]);
   const [actividad, setActividad] = useState<any[]>([]);
   const [error, setError] = useState('');
@@ -44,9 +42,9 @@ export default function DashboardPage() {
     const request = ++loadRequest.current;
     setLoading(true); setError(''); setMobileStats(null);
     try {
-      const [statsRes,rendRes,asisRes,alertRes,actRes,scopeRes] = await Promise.all([
+      const [statsRes,rendRes,alertRes,actRes,scopeRes] = await Promise.all([
         dashboardApi.getStats(), dashboardApi.getRendimiento(periodoId ? {periodo_id:Number(periodoId)} : undefined),
-        dashboardApi.getAsistenciaReciente(), alertasApi.getAll({estado:'activa',limit:5}), dashboardApi.getActividadReciente(),
+        alertasApi.getAll({estado:'activa',limit:5}), dashboardApi.getActividadReciente(),
         periodoId ? periodosApi.getById(Number(periodoId)) : matriculasApi.getEstadisticas()
       ]);
       if (request !== loadRequest.current) return;
@@ -62,7 +60,7 @@ export default function DashboardPage() {
         setMobileStats({alumnos:Number(loadedStats.totalAlumnos),profesores:Number(loadedStats.totalProfesores),matriculas:Number(scoped.general.total_matriculas),cursos:Number(loadedStats.totalCursos)});
         setScope('Visión general');
       }
-      setStats(loadedStats); setRendimiento(rendRes.data.data || []); setAsistencia(asisRes.data.data || []);
+      setStats(loadedStats); setRendimiento(rendRes.data.data || []);
       setAlertas(alertRes.data.data || []); setActividad(actRes.data.data || []);
     } catch(error:any) {if(request===loadRequest.current)setError(error.response?.data?.message || error.message || 'No se pudo cargar el panel');}
     finally {if(request===loadRequest.current)setLoading(false);}

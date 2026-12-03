@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { ChevronDown, ChevronRight, LogOut, School } from 'lucide-react';
+import { ChevronDown, ChevronRight, LogOut } from 'lucide-react';
 import { getNavigationMenu } from './navigation';
 import { useNotifications } from '../../context/NotificationsContext';
 import NotificationBadge from '../ui/NotificationBadge';

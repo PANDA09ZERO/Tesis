@@ -1,5 +1,5 @@
 import type { RequestHandler } from 'express';
-import type { RowDataPacket, ResultSetHeader } from 'mysql2';
+import type { ResultSetHeader } from 'mysql2';
 import pool from '../config/database';
 import { AuthRequest } from '../types';
 import { logError } from './logger';

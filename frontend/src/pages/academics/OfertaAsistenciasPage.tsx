@@ -1,5 +1,5 @@
 import ResponsiveRecordTable from '../../components/ui/ResponsiveRecordTable';
-import React, { useCallback, useEffect, useState, useRef } from 'react';
+import { useCallback, useEffect, useState, useRef } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, CalendarCheck, ClipboardList, Save } from 'lucide-react';
 import { asistenciasApi, configuracionApi } from '../../api/endpoints';

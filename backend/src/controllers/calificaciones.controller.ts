@@ -1,11 +1,11 @@
 import { logError } from '../utils/logger';
 import { rendimientoSourceSql } from '../utils/reporteAcademico';
 import { positiveId, validDate, validGrade } from '../utils/academicValidation';
-import { Request, Response } from 'express';
+import { Response } from 'express';
 import pool from '../config/database';
 import { sendSuccess, sendError } from '../utils/response';
 import { AuthRequest } from '../types';
-import { profesorTieneAccesoAlumno, profesorTieneAccesoCurso, profesorTieneAccesoMatricula, profesorRegistroScope, validarRegistroProfesor } from '../utils/profesorAlcance';
+import { profesorTieneAccesoAlumno, profesorTieneAccesoCurso, profesorRegistroScope, validarRegistroProfesor } from '../utils/profesorAlcance';
 import { getOfertaAccessible, lockOfertaForWrite } from '../utils/ofertaAcademica';
 import { RowDataPacket, ResultSetHeader } from 'mysql2';
 

@@ -14,7 +14,7 @@ sis-gestion-educativa/
 ## Requisitos Previos
 
 - [Node.js](https://nodejs.org/) 24 LTS (con npm; misma versión mayor en CI y alojamiento)
-- [XAMPP](https://www.apachefriends.org/) (MySQL)
+- [MySQL](https://dev.mysql.com/downloads/) 8.0 (servidor y herramientas `mysql`/`mysqldump` para respaldos; el cliente MariaDB de XAMPP no es compatible)
 - Git
 
 ## Instalación

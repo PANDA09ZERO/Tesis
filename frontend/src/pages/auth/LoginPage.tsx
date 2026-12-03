@@ -2,7 +2,7 @@ import { useTheme } from '../../context/ThemeContext';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { GraduationCap, Eye, EyeOff, Sun, Moon } from 'lucide-react';
+import { Eye, EyeOff, Sun, Moon } from 'lucide-react';
 import toast from 'react-hot-toast';
 import InstallAppCard from '../../components/ui/InstallAppCard';
 

@@ -1,12 +1,10 @@
 import PageHeading from '../../components/ui/PageHeading';
 import { useAuth } from '../../context/AuthContext';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle, Clock, Info, RefreshCw, RotateCcw } from 'lucide-react';
 import Badge from '../../components/ui/Badge';
-import SearchInput from '../../components/ui/SearchInput';
 import { alertasApi } from '../../api/endpoints';
 import { usePagination } from '../../hooks/usePagination';
-import { useDebounce } from '../../hooks/useDebounce';
 import type { Alerta } from '../../types';
 import toast from 'react-hot-toast';
 
@@ -36,7 +34,7 @@ export default function AlertasPage() {
   const [filtroEstado, setFiltroEstado] = useState('activa');
   const [filtroRiesgo, setFiltroRiesgo] = useState('');
   const [stats, setStats] = useState<any>(null);
-  const { page, totalPages, total, updateFromResponse, setPage } = usePagination();
+  const { page, totalPages, updateFromResponse, setPage } = usePagination();
 
   useEffect(() => { loadAlertas(); loadStats(); }, [page, filtroEstado, filtroRiesgo]);
 

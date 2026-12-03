@@ -18,7 +18,7 @@ export default function MatriculasPage() {
   const [editing, setEditing] = useState<any | null>(null);
   const [deleteId, setDeleteId] = useState<number | null>(null);
   const [estadisticas, setEstadisticas] = useState<any>(null);
-  const { periodoId: periodoFilter, setPeriodoId: setPeriodoFilter, periodos } = usePeriodo();
+  const { periodoId: periodoFilter, periodos } = usePeriodo();
 
   // Datos para formularios
   const [alumnos, setAlumnos] = useState<any[]>([]);

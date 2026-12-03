@@ -1,6 +1,6 @@
 import { validGrade } from '../utils/academicValidation';
 import { logError } from '../utils/logger';
-import { Request, Response } from 'express';
+import { Response } from 'express';
 import { RowDataPacket, ResultSetHeader } from 'mysql2';
 import pool from '../config/database';
 import { AuthRequest } from '../types';

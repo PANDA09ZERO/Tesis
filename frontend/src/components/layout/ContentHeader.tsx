@@ -1,6 +1,5 @@
-import React from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { LayoutGrid, List, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 
 interface ContentHeaderProps {
   title?: string;
@@ -9,8 +8,6 @@ interface ContentHeaderProps {
 export default function ContentHeader({ title }: ContentHeaderProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const searchQuery = searchParams.get('search') || '';
-  const resultados = searchParams.get('total') || '0';
-  const viewMode = (searchParams.get('view') as 'grid' | 'list') || 'grid';
 
   const handleSearch = (value: string) => {
     if (value) {

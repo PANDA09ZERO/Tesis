@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import { Response } from 'express';
 import { AuthRequest } from '../types';
 import { profesorOfertaScope } from '../utils/profesorAlcance';
 import pool from '../config/database';

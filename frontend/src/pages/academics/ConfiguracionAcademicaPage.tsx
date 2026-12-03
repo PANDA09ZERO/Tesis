@@ -1,5 +1,5 @@
 import {useSearchParams} from 'react-router-dom';
-import React, { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Plus, Trash2, X, UserPlus, BookOpen, GraduationCap, Layers, Copy } from 'lucide-react';
 import Modal from '../../components/ui/Modal';
 import StatCard from '../../components/ui/StatCard';

@@ -21,13 +21,6 @@ interface HorarioPayload {
   aula: string | null;
 }
 
-interface OfertaHorarioRow extends RowDataPacket {
-  id: number;
-  periodo_academico_id: number;
-  curso_id: number;
-  docente_asignado: number;
-}
-
 interface HorarioExistenteRow extends RowDataPacket {
   id: number;
   periodo_grado_curso_id: number | null;
