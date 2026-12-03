@@ -1,7 +1,7 @@
 import { DirectoryHeader, PersonCard } from '../../components/ui/PeopleDirectory';
 import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plus, Edit, Trash2, Users, Eye, EyeOff } from 'lucide-react';
+import { Plus, Edit, Trash2, Eye, EyeOff } from 'lucide-react';
 import DataTable from '../../components/ui/DataTable';
 import Modal from '../../components/ui/Modal';
 import DniLookupField from '../../components/ui/DniLookupField';

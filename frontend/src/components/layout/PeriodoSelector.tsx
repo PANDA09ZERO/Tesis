@@ -1,4 +1,3 @@
-import React from 'react';
 import { CalendarDays } from 'lucide-react';
 import { usePeriodo } from '../../context/PeriodoContext';
 

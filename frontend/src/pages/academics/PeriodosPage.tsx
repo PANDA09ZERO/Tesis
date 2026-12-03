@@ -2,7 +2,7 @@ import PageHeading from '../../components/ui/PageHeading';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import React, { useEffect, useState } from 'react';
-import { Plus, Edit, Trash2, CheckCircle } from 'lucide-react';
+import { Plus, Edit, Trash2 } from 'lucide-react';
 import Badge from '../../components/ui/Badge';
 import Modal from '../../components/ui/Modal';
 import { periodosApi } from '../../api/endpoints';

@@ -7,7 +7,7 @@ import { AuthRequest } from '../types';
 import pool from '../config/database';
 import { sendSuccess, sendError, sendPaginated } from '../utils/response';
 import { getPagination } from '../utils/pagination';
-import { profesorCursoScope, profesorTieneAccesoCurso, profesorMatriculaScope, profesorOfertaScope } from '../utils/profesorAlcance';
+import { profesorTieneAccesoCurso, profesorMatriculaScope, profesorOfertaScope } from '../utils/profesorAlcance';
 import { RowDataPacket, ResultSetHeader } from 'mysql2';
 
 export async function getAllCursos(req: AuthRequest, res: Response) {

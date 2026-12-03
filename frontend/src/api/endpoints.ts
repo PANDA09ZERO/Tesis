@@ -2,7 +2,7 @@ import type { CalculatedResponse, IssuedReport, RulesResponse, LibretaPolicy } f
 import type { StudentRecord } from '../pages/documents/academic-record';
 import type {ResumenFamilia,DetalleFamilia} from '../pages/guardian/familia';
 import client from './client';
-import type { ApiResponse, CreatedAccount, PaginatedResponse, User, Alumno, Profesor, Curso, Calificacion, Asistencia, Documento, DocumentoCategoria, FormularioDocumental, FormularioCampo, FormularioEnvio, Horario, HorarioPayload, CalendarEvent, PeriodoAcademico, DetallePeriodo, Alerta, Incidencia, IncidenciasEstadisticas, DashboardStats, OfertaAcademica, EvaluacionAcademica, AlumnoLibro } from '../types';
+import type { ApiResponse, CreatedAccount, PaginatedResponse, User, Alumno, Profesor, Curso, Calificacion, Asistencia, Documento, DocumentoCategoria, FormularioDocumental, FormularioEnvio, Horario, HorarioPayload, CalendarEvent, PeriodoAcademico, DetallePeriodo, Alerta, Incidencia, IncidenciasEstadisticas, DashboardStats, OfertaAcademica, EvaluacionAcademica, AlumnoLibro } from '../types';
 
 // Auth
 export const authApi = {
@@ -304,7 +304,6 @@ export const incidenciasApi = {
 export const dashboardApi = {
   getStats: () => client.get<ApiResponse<DashboardStats>>('/dashboard/stats'),
   getRendimiento: (params?: { periodo_id?: number }) => client.get<ApiResponse<any[]>>('/dashboard/rendimiento', { params }),
-  getAsistenciaReciente: () => client.get<ApiResponse<any[]>>('/dashboard/asistencia-reciente'),
   getActividadReciente: () => client.get<ApiResponse<any[]>>('/dashboard/actividad-reciente')
 };
 

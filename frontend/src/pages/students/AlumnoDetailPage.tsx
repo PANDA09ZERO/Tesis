@@ -1,6 +1,6 @@
 import './students.css';
 import FamilyStudentDetailPage from '../guardian/FamilyStudentDetailPage';
-import React, { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Mail, Phone, Calendar, BookOpen } from 'lucide-react';
 import Badge from '../../components/ui/Badge';

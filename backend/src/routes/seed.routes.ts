@@ -1,6 +1,6 @@
 import { logError } from '../utils/logger';
 import { Router } from 'express';
-import { sendError, sendSuccess } from '../utils/response';
+import { sendError } from '../utils/response';
 import { authenticate, authorize } from '../middleware/auth';
 import bcrypt from 'bcryptjs';
 import pool from '../config/database';

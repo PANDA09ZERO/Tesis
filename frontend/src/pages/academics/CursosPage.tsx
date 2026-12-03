@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { useNavigate, useSearchParams, useLocation } from 'react-router-dom';
-import { Star, BookOpen, Plus, Edit, Trash2, Users, CalendarDays } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Star, BookOpen, Plus, Edit, Trash2, Users, CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
 import { configuracionApi, cursosApi, gradosApi } from '../../api/endpoints';
 import Modal from '../../components/ui/Modal';
 import ConfirmDialog from '../../components/ui/ConfirmDialog';
@@ -13,7 +13,6 @@ export default function CursosPage() {
   const { user } = useAuth();
   const canManageCourses = user?.rol === 'administrador';
   const navigate = useNavigate();
-  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [cursos, setCursos] = useState<Curso[]>([]);
   const [ofertas, setOfertas] = useState<OfertaAcademica[]>([]);
@@ -26,8 +25,8 @@ export default function CursosPage() {
   const search = searchParams.get('search') || '';
   const gradoId = searchParams.get('grado_id') || '';
   const nivel = searchParams.get('nivel') || '';
-  const pageParam = parseInt(new URLSearchParams(location.search).get('page') || '1');
-  const [page, setPage] = useState(pageParam);
+  const page = Math.max(1, Number(searchParams.get('page')) || 1);
+  const [totalPages, setTotalPages] = useState(1);
   const [showModal, setShowModal] = useState(false);
   const [editing, setEditing] = useState<Curso | null>(null);
   const [deleteId, setDeleteId] = useState<number | null>(null);
@@ -44,9 +43,11 @@ export default function CursosPage() {
       if (nivel) params.nivel = nivel;
       const res = await cursosApi.getAll(params);
       setCursos(res.data?.data || []);
+      setTotalPages(Math.max(1, res.data?.totalPages || 1));
     } catch (error) {
       console.error('Error loading courses:', error);
       setCursos([]);
+      setTotalPages(1);
     } finally {
       setLoading(false);
     }
@@ -97,12 +98,9 @@ export default function CursosPage() {
     setSearchParams(params);
   };
 
-  const handlePageChange = (newPage: number) => {
-    setPage(newPage);
-    const params: any = { page: newPage.toString() };
-    if (search) params.search = search;
-    if (gradoId) params.grado_id = gradoId;
-    if (nivel) params.nivel = nivel;
+  const goToPage = (newPage: number) => {
+    const params = new URLSearchParams(searchParams);
+    params.set('page', String(newPage));
     setSearchParams(params);
   };
 
@@ -289,6 +287,19 @@ export default function CursosPage() {
           </div>
         ))}
       </div>}
+      {vista === 'catalogo' && totalPages > 1 && (
+        <nav className="flex items-center justify-center gap-2" aria-label="Páginas del catálogo">
+          <button type="button" onClick={() => goToPage(page - 1)} disabled={page <= 1} aria-label="Página anterior"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-gray-600 transition-colors hover:bg-gray-100 disabled:opacity-40">
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <span className="text-sm tabular-nums text-gray-600">Página {page} de {totalPages}</span>
+          <button type="button" onClick={() => goToPage(page + 1)} disabled={page >= totalPages} aria-label="Página siguiente"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-gray-600 transition-colors hover:bg-gray-100 disabled:opacity-40">
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </nav>
+      )}
 
       {canManageCourses && <Modal isOpen={showModal} onClose={() => { setShowModal(false); setEditing(null); }} title={editing ? 'Editar Curso' : 'Nuevo Curso'} size="md">
         <form onSubmit={handleSubmit} className="space-y-4">

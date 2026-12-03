@@ -1,13 +1,12 @@
-import { CourseResults } from './ReportPresentation';
 import AutomaticReportPanel from './AutomaticReportPanel';
 import Modal from '../../components/ui/Modal';
 import LibretaDemoPreview from './LibretaDemoPreview';
 import { useEffect, useState } from 'react';
-import { Printer, Search, GraduationCap, ChevronRight, FileText, Download } from 'lucide-react';
+import { Search, GraduationCap, ChevronRight, FileText, Download } from 'lucide-react';
 import { alumnosApi, documentosApi } from '../../api/endpoints';
 import { useDebounce } from '../../hooks/useDebounce';
 import type { Alumno } from '../../types';
-import { academicGroups, groupKey, reportCourses, recordDate, recordNumber, type StudentRecord, type AcademicGroup, type ReportCourse, type LibretaInstitucion, loadLibretaInstitucion, LIBRETA_INSTITUCION_KEY, DEFAULT_LIBRETA_INSTITUCION } from './academic-record';
+import { academicGroups, groupKey, reportCourses, recordDate, type StudentRecord, type LibretaInstitucion, loadLibretaInstitucion, LIBRETA_INSTITUCION_KEY } from './academic-record';
 import './student-record.css';
 
 type View = 'libreta' | 'historial' | 'asistencia' | 'ficha' | 'documentos';

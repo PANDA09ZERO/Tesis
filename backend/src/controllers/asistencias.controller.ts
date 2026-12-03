@@ -5,9 +5,9 @@ import { Request, Response } from 'express';
 import pool from '../config/database';
 import { sendSuccess, sendError } from '../utils/response';
 import { AuthRequest } from '../types';
-import { profesorTieneAccesoAlumno, profesorTieneAccesoCurso, profesorTieneAccesoMatricula, profesorRegistroScope, profesorMatriculaScope, validarRegistroProfesor } from '../utils/profesorAlcance';
+import { profesorTieneAccesoAlumno, profesorTieneAccesoCurso, profesorRegistroScope, validarRegistroProfesor } from '../utils/profesorAlcance';
 import { getOfertaAccessible, lockOfertaForWrite } from '../utils/ofertaAcademica';
-import { RowDataPacket, ResultSetHeader } from 'mysql2';
+import { RowDataPacket } from 'mysql2';
 
 export async function getAsistenciasByAlumno(req: AuthRequest, res: Response) {
   if (!positiveId(req.params.alumno_id) || (req.query.periodo_id !== undefined && !positiveId(req.query.periodo_id))

@@ -10,7 +10,7 @@ import { sendSuccess, sendError, sendPaginated } from '../utils/response';
 import { getPagination } from '../utils/pagination';
 import { RowDataPacket, ResultSetHeader } from 'mysql2';
 import { AuthRequest } from '../types';
-import { profesorAlumnoScope, profesorMatriculaScope } from '../utils/profesorAlcance';
+import { profesorMatriculaScope } from '../utils/profesorAlcance';
 import { createInstitutionalCredentials } from '../utils/credentials';
 import { encryptPasswordAsync } from '../utils/encrypt';
 
@@ -85,7 +85,7 @@ export async function createProfesor(req: Request, res: Response) {
     await connection.beginTransaction();
 
     const { nombre, apellido, dni, telefono, direccion,
-            fecha_nacimiento, genero, especialidad, titulo_profesional, fecha_ingreso, cursos } = req.body;
+            fecha_nacimiento, genero, especialidad, titulo_profesional, fecha_ingreso } = req.body;
 
     const { email, temporaryPassword } = await createInstitutionalCredentials(connection, 'profesor', nombre, apellido);
     const passwordHash = await encryptPasswordAsync(temporaryPassword);
@@ -130,7 +130,7 @@ export async function updateProfesor(req: Request, res: Response) {
     const [current] = await connection.query<RowDataPacket[]>('SELECT id FROM profesores WHERE id = ? FOR UPDATE',[req.params.id]);
     if(!current.length)return sendError(res,'Profesor no encontrado',404);
 
-    const { especialidad, titulo_profesional, fecha_ingreso, cursos, password } = req.body;
+    const { especialidad, titulo_profesional, fecha_ingreso, password } = req.body;
 
 
     if (password !== undefined && password !== '' && (typeof password !== 'string' || password.length < 6)) {

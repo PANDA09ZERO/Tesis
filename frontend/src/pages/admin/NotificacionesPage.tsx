@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Bell, Check, Trash2, Plus, Filter, Send, MessageSquare, Volume2, VolumeX } from 'lucide-react';
+import { Bell, Check, Trash2, Plus, Send, MessageSquare, Volume2, VolumeX } from 'lucide-react';
 import DataTable from '../../components/ui/DataTable';
 import Modal from '../../components/ui/Modal';
 import Badge from '../../components/ui/Badge';

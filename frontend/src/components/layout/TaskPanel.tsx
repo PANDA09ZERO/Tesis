@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar, AlertCircle, CheckCircle2, Clock, ChevronDown, ChevronUp } from 'lucide-react';
+import { Calendar, AlertCircle, Clock, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface Tarea {
   titulo: string;

@@ -1,5 +1,5 @@
 import { rendimientoSourceSql } from '../utils/reporteAcademico';
-import { Request, Response } from 'express';
+import { Response } from 'express';
 import pool from '../config/database';
 import { sendSuccess, sendError } from '../utils/response';
 import { RowDataPacket } from 'mysql2';
