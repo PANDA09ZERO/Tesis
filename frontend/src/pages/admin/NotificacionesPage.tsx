@@ -183,7 +183,7 @@ export default function NotificacionesPage() {
         <span className={n.leida ? 'text-gray-500' : 'font-medium'}>{n.titulo}</span>
       </div>
     )},
-    { key: 'mensaje', label: 'Mensaje', render: (n: any) => <span className="text-sm text-gray-600 truncate max-w-xs">{n.mensaje}</span> },
+    { key: 'mensaje', label: 'Mensaje', render: (n: any) => <span className="text-sm text-gray-600 whitespace-pre-wrap break-words">{n.mensaje}</span> },
     { key: 'tipo', label: 'Tipo', render: (n: any) => <Badge variant={getTipoBadge(n.tipo) as any}>{n.tipo}</Badge> },
     { key: 'prioridad', label: 'Prioridad', render: (n: any) => <Badge variant={getPrioridadBadge(n.prioridad) as any}>{n.prioridad}</Badge> },
     { key: 'usuario_nombre', label: 'Destinatario', render: (n: any) => n.usuario_nombre ? `${n.usuario_nombre} ${n.usuario_apellido}` : 'Sin destinatario' },
