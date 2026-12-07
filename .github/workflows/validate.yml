@@ -37,7 +37,7 @@ jobs:
         working-directory: backend
         run: npm ci --include=dev && npm run build
       - name: Install MySQL clients
-        run: sudo apt-get update && sudo apt-get install -y mysql-client
+        run: command -v mysqldump || (sudo apt-get update && sudo apt-get install -y mysql-client)
       - name: Install synthetic source schema
         working-directory: backend
         run: npm run db:install -- --empty-database-confirmed
