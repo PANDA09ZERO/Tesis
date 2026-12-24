@@ -9,14 +9,14 @@ Eres un agente de código trabajando en un **Sistema Inteligente de Gestión Edu
 **Stack y puertos:**
 - Backend: Node.js + Express + TypeScript + mysql2, puerto **3000**. Arranque: `cd C:\xampp\htdocs\Tesis\backend; npm run dev` (usa `ts-node-dev --respawn`, espera unos segundos tras editar archivos).
 - Frontend: React + TypeScript + Vite + Tailwind, puerto **5173**. El proxy `/api` apunta a `http://localhost:3000`.
-- MySQL 8 en `127.0.0.1:3307`, usuario `root`, password `GodOfWar2003.`, BD `gestion_educativa`.
+- MySQL 8 en `127.0.0.1:3307`, usuario `root`, password `<DB_PASSWORD>`, BD `gestion_educativa`.
 - Servicio IA (opcional, no lo necesitas para esta tarea).
 
 **Verifica que backend + MySQL + frontend estén corriendo antes de probar.**
 
 **Reglas del shell (PowerShell, Windows):**
 - Inicia tus comandos con `$ErrorActionPreference='Continue'`.
-- Para MySQL usa `$env:MYSQL_PWD='GodOfWar2003.'` y luego `& 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe' -h 127.0.0.1 -P 3307 -u root gestion_educativa -e "..."`. Esto evita que la advertencia de contraseña aborte la secuencia.
+- Para MySQL usa `$env:MYSQL_PWD='<DB_PASSWORD>'` y luego `& 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe' -h 127.0.0.1 -P 3307 -u root gestion_educativa -e "..."`. Esto evita que la advertencia de contraseña aborte la secuencia.
 - Comandos no interactivos y citas compatibles con PowerShell.
 
 **Convenciones del código (respétalas):**
